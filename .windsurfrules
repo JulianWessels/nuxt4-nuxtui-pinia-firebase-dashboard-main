@@ -1,0 +1,286 @@
+# Windsurf Rules - Nuxt 4 Dashboard mit Firebase
+
+## Projektübersicht
+
+Dieses Projekt ist ein professionelles Dashboard-Template, gebaut mit:
+- **Nuxt 4** - Vue.js Framework
+- **Nuxt UI** - UI-Komponenten-Bibliothek
+- **Pinia** - State Management
+- **Firebase JS SDK** - Backend & Authentication
+- **TypeScript** - Typ-Sicherheit
+- **VueUse** - Vue Composition Utilities
+- **Lucide Icons** - Icon-System
+- **Date-fns** - Datums-Utilities
+- **Unovis** - Datenvisualisierung
+
+## Projektstruktur
+
+```
+app/
+├── components/          # Vue-Komponenten (feature-basiert organisiert)
+│   ├── home/           # Home-Page-Komponenten
+│   ├── customers/      # Kunden-Management-Komponenten
+│   ├── inbox/          # Inbox-Komponenten
+│   └── settings/       # Einstellungs-Komponenten
+├── composables/        # Wiederverwendbare Composition Functions
+├── layouts/            # Layout-Komponenten (default.vue)
+├── pages/              # Nuxt-Seiten (file-based routing)
+├── types/              # TypeScript-Typdefinitionen
+├── utils/              # Utility-Funktionen
+└── assets/             # Statische Assets
+
+server/
+└── api/                # Server API-Routen
+
+plugins/
+└── firebase.client.ts  # Firebase-Initialisierung (client-side)
+```
+
+## Code-Konventionen
+
+### TypeScript & JavaScript
+
+- **Immer TypeScript verwenden** für alle `.ts` und `.vue` Dateien
+- **Single Quotes** für Strings verwenden
+- **Keine Semicolons** am Zeilenende
+- **Keine Trailing Commas** in Objekten/Arrays
+- **Composition API** mit `<script setup lang="ts">` in Vue-Komponenten
+- **Type Imports** mit `import type` für Typen
+
+Beispiel:
+```typescript
+import { ref } from 'vue'
+import type { User } from '~/types'
+
+const user = ref<User>({
+  id: 1,
+  name: 'Alex Smith',
+  email: 'alex@example.com'
+})
+```
+
+### Vue-Komponenten
+
+- **Composition API** mit `<script setup>` verwenden
+- **Max 3 Attribute pro Zeile** (ESLint-Regel)
+- **Multiple Template Roots erlaubt**
+- **Props mit TypeScript definieren**: `defineProps<{ collapsed?: boolean }>()`
+- **Computed Properties** für abgeleitete Daten
+- **Auto-Imports** verfügbar für Vue, Nuxt und Composables
+
+Beispiel:
+```vue
+<script setup lang="ts">
+import type { User } from '~/types'
+
+defineProps<{
+  collapsed?: boolean
+}>()
+
+const users = ref<User[]>([])
+const filteredUsers = computed(() => users.value.filter(u => u.status === 'active'))
+</script>
+
+<template>
+  <div>
+    <UserCard v-for="user in filteredUsers" :key="user.id" :user="user" />
+  </div>
+</template>
+```
+
+### Naming Conventions
+
+- **Komponenten**: PascalCase (z.B. `UserMenu.vue`, `HomeStats.vue`)
+- **Dateien**: kebab-case für reguläre Dateien
+- **Composables**: camelCase mit `use` Prefix (z.B. `useDashboard.ts`)
+- **Types**: PascalCase für Interfaces/Types
+- **API-Routes**: kebab-case (z.B. `customers.ts`)
+
+### Component Organization
+
+- **Feature-basierte Struktur**: Komponenten nach Features/Pages organisieren
+- **Shared Components**: Im root von `components/` ablegen
+- **Page-specific Components**: In Unterordnern (z.B. `components/home/`, `components/customers/`)
+- **`.client.vue` / `.server.vue`**: Für client/server-spezifische Komponenten
+
+### Firebase Integration
+
+- **Konfiguration**: In `nuxt.config.ts` unter `runtimeConfig.public.firebase`
+- **Keine .env-Dateien** für Firebase-Config verwenden
+- **Plugin**: Firebase wird über `plugins/firebase.client.ts` initialisiert
+- **Zugriff**: Via `const { $auth, $firestore, $storage } = useNuxtApp()`
+
+Beispiel:
+```typescript
+// Firebase in Komponente verwenden
+const { $auth, $firestore } = useNuxtApp()
+
+// Auth verwenden
+import { signInWithEmailAndPassword } from 'firebase/auth'
+await signInWithEmailAndPassword($auth, email, password)
+
+// Firestore verwenden
+import { collection, getDocs } from 'firebase/firestore'
+const snapshot = await getDocs(collection($firestore, 'users'))
+```
+
+### Nuxt UI Components
+
+- **Prefix**: Alle Nuxt UI-Komponenten mit `U` (z.B. `UButton`, `UCard`, `UTable`)
+- **Dashboard-Komponenten**: `UDashboardPanel`, `UDashboardNavbar`, `UDashboardSidebar`
+- **Icons**: Lucide-Icons mit `i-lucide-` Prefix (z.B. `i-lucide-user`, `i-lucide-settings`)
+- **Colors**: Primary ist `green`, Neutral ist `zinc` (siehe `app.config.ts`)
+
+### State Management
+
+- **Pinia** für globalen State verwenden
+- **Composables** für geteilte reaktive Logik (z.B. `useDashboard`)
+- **createSharedComposable** von VueUse für singleton-ähnliche Composables
+
+Beispiel:
+```typescript
+import { createSharedComposable } from '@vueuse/core'
+
+const _useDashboard = () => {
+  const isOpen = ref(false)
+  
+  return {
+    isOpen
+  }
+}
+
+export const useDashboard = createSharedComposable(_useDashboard)
+```
+
+### API-Routes
+
+- **Event Handler**: `export default eventHandler(async (event) => { ... })`
+- **Type-Safe**: Request/Response-Typen definieren
+- **Mock Data**: Aktuell werden Mock-Daten in den API-Routen verwendet
+
+Beispiel:
+```typescript
+import type { User } from '~/types'
+
+export default eventHandler(async (event) => {
+  const users: User[] = [/* ... */]
+  return users
+})
+```
+
+### Styling
+
+- **Nuxt UI Styling**: Primär über `ui`-Props und Tailwind-Klassen
+- **UnoCSS/Tailwind**: Für Custom-Styling verwenden
+- **Dark Mode**: Automatisch über `useColorMode()` verfügbar
+- **Responsive**: Mobile-first Ansatz
+
+### Type Definitions
+
+- **Zentrale Types**: In `app/types/index.d.ts`
+- **Export Types**: Immer exportieren für Wiederverwendung
+- **Common Types**: `User`, `Mail`, `Member`, `Stat`, `Sale`, `Notification`, `Period`, `Range`
+
+### Shortcuts & Navigation
+
+- **Keyboard Shortcuts**: Via `defineShortcuts` definieren
+- **Standard Shortcuts**: 
+  - `g-h`: Home
+  - `g-i`: Inbox
+  - `g-c`: Customers
+  - `g-s`: Settings
+  - `n`: Notifications
+
+### Best Practices
+
+1. **Auto-Imports nutzen**: Vue, Nuxt und Composables müssen nicht importiert werden
+2. **Type Safety**: Immer Typen für Props, State und API-Responses definieren
+3. **Composables**: Wiederverwendbare Logik in Composables auslagern
+4. **Server API**: Für Daten-Fetching Server-API-Routes verwenden
+5. **Lazy Loading**: Komponenten mit `Lazy` Prefix für lazy loading (z.B. `<LazyHomeChart />`)
+6. **Error Handling**: Toast-Notifications für User-Feedback (`useToast()`)
+7. **SEO**: `useSeoMeta()` und `useHead()` für Meta-Tags verwenden
+
+### ESLint & Code Quality
+
+- **Automatisches Linting**: `pnpm lint --fix` vor Commits ausführen
+- **TypeScript Check**: `pnpm typecheck` für Type-Checking
+- **Brace Style**: `1tbs` (one true brace style)
+- **Vue-spezifisch**: Multiple template roots erlaubt, max 3 attributes per line
+
+### Package Manager
+
+- **pnpm** verwenden (Version 10.26.1)
+- **Scripts**:
+  - `pnpm dev` - Development Server
+  - `pnpm build` - Production Build
+  - `pnpm preview` - Preview Production Build
+  - `pnpm lint` - ESLint Check
+  - `pnpm typecheck` - TypeScript Check
+
+## Häufige Patterns
+
+### Page Layout
+```vue
+<template>
+  <UDashboardPanel id="page-id">
+    <template #header>
+      <UDashboardNavbar title="Page Title">
+        <template #leading>
+          <UDashboardSidebarCollapse />
+        </template>
+        <template #right>
+          <!-- Actions -->
+        </template>
+      </UDashboardNavbar>
+    </template>
+
+    <template #body>
+      <!-- Page Content -->
+    </template>
+  </UDashboardPanel>
+</template>
+```
+
+### Dropdown Menu
+```vue
+<script setup lang="ts">
+import type { DropdownMenuItem } from '@nuxt/ui'
+
+const items: DropdownMenuItem[][] = [[{
+  label: 'Option 1',
+  icon: 'i-lucide-user',
+  to: '/path'
+}]]
+</script>
+
+<template>
+  <UDropdownMenu :items="items">
+    <UButton icon="i-lucide-menu" />
+  </UDropdownMenu>
+</template>
+```
+
+### Data Fetching
+```vue
+<script setup lang="ts">
+import type { User } from '~/types'
+
+const { data: users } = await useFetch<User[]>('/api/customers')
+</script>
+```
+
+## Wichtige Hinweise
+
+- **Firebase Config**: NIEMALS in .env, immer direkt in `nuxt.config.ts`
+- **Client-Only Code**: Firebase-Code nur in `.client.ts` oder mit `<ClientOnly>` wrapper
+- **Type Safety**: Strikte TypeScript-Einstellungen, keine `any` verwenden
+- **Performance**: Lazy-Loading für große Komponenten nutzen
+- **Accessibility**: ARIA-Labels und Keyboard-Navigation beachten
+
+## Deployment
+
+- Vercel/Netlify ready
+- Build Command: `pnpm build`
+- Output: `.output` Verzeichnis
+- Node.js 18+ erforderlich
