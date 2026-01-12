@@ -3,6 +3,7 @@
 ## Projektübersicht
 
 Dieses Projekt ist ein professionelles Dashboard-Template, gebaut mit:
+
 - **Nuxt 4** - Vue.js Framework
 - **Nuxt UI** - UI-Komponenten-Bibliothek
 - **Pinia** - State Management
@@ -48,15 +49,16 @@ plugins/
 - **Type Imports** mit `import type` für Typen
 
 Beispiel:
+
 ```typescript
-import { ref } from 'vue'
-import type { User } from '~/types'
+import { ref } from "vue";
+import type { User } from "~/types";
 
 const user = ref<User>({
   id: 1,
-  name: 'Alex Smith',
-  email: 'alex@example.com'
-})
+  name: "Alex Smith",
+  email: "alex@example.com",
+});
 ```
 
 ### Vue-Komponenten
@@ -69,16 +71,19 @@ const user = ref<User>({
 - **Auto-Imports** verfügbar für Vue, Nuxt und Composables
 
 Beispiel:
+
 ```vue
 <script setup lang="ts">
-import type { User } from '~/types'
+import type { User } from "~/types";
 
 defineProps<{
-  collapsed?: boolean
-}>()
+  collapsed?: boolean;
+}>();
 
-const users = ref<User[]>([])
-const filteredUsers = computed(() => users.value.filter(u => u.status === 'active'))
+const users = ref<User[]>([]);
+const filteredUsers = computed(() =>
+  users.value.filter((u) => u.status === "active")
+);
 </script>
 
 <template>
@@ -111,17 +116,18 @@ const filteredUsers = computed(() => users.value.filter(u => u.status === 'activ
 - **Zugriff**: Via `const { $auth, $firestore, $storage } = useNuxtApp()`
 
 Beispiel:
+
 ```typescript
 // Firebase in Komponente verwenden
-const { $auth, $firestore } = useNuxtApp()
+const { $auth, $firestore } = useNuxtApp();
 
 // Auth verwenden
-import { signInWithEmailAndPassword } from 'firebase/auth'
-await signInWithEmailAndPassword($auth, email, password)
+import { signInWithEmailAndPassword } from "firebase/auth";
+await signInWithEmailAndPassword($auth, email, password);
 
 // Firestore verwenden
-import { collection, getDocs } from 'firebase/firestore'
-const snapshot = await getDocs(collection($firestore, 'users'))
+import { collection, getDocs } from "firebase/firestore";
+const snapshot = await getDocs(collection($firestore, "users"));
 ```
 
 ### Nuxt UI Components
@@ -138,18 +144,19 @@ const snapshot = await getDocs(collection($firestore, 'users'))
 - **createSharedComposable** von VueUse für singleton-ähnliche Composables
 
 Beispiel:
+
 ```typescript
-import { createSharedComposable } from '@vueuse/core'
+import { createSharedComposable } from "@vueuse/core";
 
 const _useDashboard = () => {
-  const isOpen = ref(false)
-  
-  return {
-    isOpen
-  }
-}
+  const isOpen = ref(false);
 
-export const useDashboard = createSharedComposable(_useDashboard)
+  return {
+    isOpen,
+  };
+};
+
+export const useDashboard = createSharedComposable(_useDashboard);
 ```
 
 ### API-Routes
@@ -159,13 +166,16 @@ export const useDashboard = createSharedComposable(_useDashboard)
 - **Mock Data**: Aktuell werden Mock-Daten in den API-Routen verwendet
 
 Beispiel:
+
 ```typescript
-import type { User } from '~/types'
+import type { User } from "~/types";
 
 export default eventHandler(async (event) => {
-  const users: User[] = [/* ... */]
-  return users
-})
+  const users: User[] = [
+    /* ... */
+  ];
+  return users;
+});
 ```
 
 ### Styling
@@ -184,7 +194,7 @@ export default eventHandler(async (event) => {
 ### Shortcuts & Navigation
 
 - **Keyboard Shortcuts**: Via `defineShortcuts` definieren
-- **Standard Shortcuts**: 
+- **Standard Shortcuts**:
   - `g-h`: Home
   - `g-i`: Inbox
   - `g-c`: Customers
@@ -201,13 +211,6 @@ export default eventHandler(async (event) => {
 6. **Error Handling**: Toast-Notifications für User-Feedback (`useToast()`)
 7. **SEO**: `useSeoMeta()` und `useHead()` für Meta-Tags verwenden
 
-### ESLint & Code Quality
-
-- **Automatisches Linting**: `pnpm lint --fix` vor Commits ausführen
-- **TypeScript Check**: `pnpm typecheck` für Type-Checking
-- **Brace Style**: `1tbs` (one true brace style)
-- **Vue-spezifisch**: Multiple template roots erlaubt, max 3 attributes per line
-
 ### Package Manager
 
 - **pnpm** verwenden (Version 10.26.1)
@@ -215,12 +218,12 @@ export default eventHandler(async (event) => {
   - `pnpm dev` - Development Server
   - `pnpm build` - Production Build
   - `pnpm preview` - Preview Production Build
-  - `pnpm lint` - ESLint Check
   - `pnpm typecheck` - TypeScript Check
 
 ## Häufige Patterns
 
 ### Page Layout
+
 ```vue
 <template>
   <UDashboardPanel id="page-id">
@@ -243,15 +246,20 @@ export default eventHandler(async (event) => {
 ```
 
 ### Dropdown Menu
+
 ```vue
 <script setup lang="ts">
-import type { DropdownMenuItem } from '@nuxt/ui'
+import type { DropdownMenuItem } from "@nuxt/ui";
 
-const items: DropdownMenuItem[][] = [[{
-  label: 'Option 1',
-  icon: 'i-lucide-user',
-  to: '/path'
-}]]
+const items: DropdownMenuItem[][] = [
+  [
+    {
+      label: "Option 1",
+      icon: "i-lucide-user",
+      to: "/path",
+    },
+  ],
+];
 </script>
 
 <template>
@@ -262,11 +270,12 @@ const items: DropdownMenuItem[][] = [[{
 ```
 
 ### Data Fetching
+
 ```vue
 <script setup lang="ts">
-import type { User } from '~/types'
+import type { User } from "~/types";
 
-const { data: users } = await useFetch<User[]>('/api/customers')
+const { data: users } = await useFetch<User[]>("/api/customers");
 </script>
 ```
 

@@ -8,7 +8,8 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "preinstall": "node preinstall.js"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.82",
@@ -24,6 +25,7 @@
     "nuxt-lucide-icons": "2.0.0",
     "openai": "^6.16.0",
     "pinia": "^3.0.4",
+    "vue-draggable-plus": "^0.6.1",
     "zod": "^4.2.1"
   },
   "devDependencies": {

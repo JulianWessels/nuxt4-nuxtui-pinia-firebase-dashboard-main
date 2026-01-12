@@ -49,7 +49,6 @@ export interface Notification {
   unread?: boolean
   sender: User
   body: string
-  date: string
 }
 
 export type Period = 'daily' | 'weekly' | 'monthly'
@@ -57,4 +56,21 @@ export type Period = 'daily' | 'weekly' | 'monthly'
 export interface Range {
   start: Date
   end: Date
+}
+
+export type KanbanStatus = 'todo' | 'in_progress' | 'review' | 'done'
+
+export interface KanbanTask {
+  id: string
+  title: string
+  description?: string
+  status: KanbanStatus
+  assignee?: User
+  dueDate?: string
+  priority?: 'low' | 'medium' | 'high'
+}
+
+export interface KanbanColumn {
+  id: KanbanStatus
+  title: string
 }

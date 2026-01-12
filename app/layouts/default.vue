@@ -34,6 +34,14 @@ const links = [
       }
     },
     {
+      label: 'Kanban',
+      icon: 'i-lucide-kanban',
+      to: '/kanban',
+      onSelect: () => {
+        open.value = false
+      }
+    },
+    {
       label: 'AI',
       icon: 'i-lucide-bot',
       to: '/ai-test',
